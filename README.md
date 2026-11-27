@@ -1,9 +1,11 @@
 # ПР 6 — Авторизация ЖКХ
 
-WPF-приложение на основе ПР 3. Пользователи входят под ролью жильца, диспетчера или администратора. После неверного пароля появляется капча.
+WPF-приложение на основе ПР 3. Вход под ролью жильца, диспетчера или администратора. После неверного пароля появляется капча.
 
-1. Откройте Ushakov_HousingAuthorization.sln в Visual Studio 2022 (.NET Framework 4.8).
-2. В SSMS выполните скрипты из папки Database для базы HousingManagementDB из ПР 4. Они добавляют Users и Roles, если их ещё нет.
-3. Для входа используйте пользователя из ПР 5. Новые записи получают роль Resident. Для показа других ролей у нужных учебных пользователей можно изменить RoleID: Dispatcher — 2, Admin — 3.
+## Запуск на учебном ПК
 
-Сервер задаётся в HousingAuthorization/App.config. По умолчанию используется PC\SQLEXPRESS и вход Windows.
+В базе HousingManagementDB на PC\SQLEXPRESS уже есть таблицы Users и Roles, а также учётные записи для показа. Откройте Ushakov_HousingAuthorization.sln в Visual Studio 2022 (.NET Framework 4.8) и нажмите Ctrl+F5.
+
+## Перенос на другой ПК
+
+Используйте базу HousingManagementDB из ПР 4 и укажите свой экземпляр SQL Server в HousingAuthorization/App.config. Если в базе ещё нет таблиц Users и Roles, выполните Database/01_CreateUsers.sql и Database/02_AddRoles.sql по порядку. Пользователя можно создать через ПР 5. По умолчанию ему назначится роль Resident (1). Для диспетчера RoleID равен 2, для администратора — 3.
